@@ -100,7 +100,7 @@ code {
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     color: var(--text);
     text-decoration: none;
     white-space: nowrap;
@@ -124,7 +124,11 @@ code {
 }
 
 .brand-name {
-    font-family: "Segoe UI", "Site Segoe", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; font-size: 15px; font-weight: 600; }
+    font-family: "Segoe UI", "Site Segoe", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
 
 .brand-name:hover {
     text-decoration: underline solid 2px;
