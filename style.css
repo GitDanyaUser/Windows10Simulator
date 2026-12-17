@@ -126,6 +126,11 @@ code {
 .brand-name {
     font-family: "Segoe UI", "Site Segoe", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; font-size: 15px; font-weight: 600; }
 
+.brand-name:hover {
+    text-decoration: underline solid 2px;
+    text-underline-offset: 4px;
+}
+
 .topbar-links {
     display: flex;
     gap: 4px;
