@@ -88,7 +88,7 @@ code {
 }
 
 .topbar-inner {
-    width: min(1180px, calc(100% - 48px));
+    width: min(1260px, calc(100% - 48px));
     height: 54px;
     margin: 0 auto;
     display: flex;
