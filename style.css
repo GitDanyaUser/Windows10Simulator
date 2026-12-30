@@ -541,17 +541,17 @@ footer {
 .footer-inner {
     width: min(1180px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 28px 0 36px;
+    padding: 24px 0 28px;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 16px;
 }
 
 .footer-brand {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+    align-items: center;
+    gap: 20px;
+    color: var(--text);
 }
 
 .footer-link {
@@ -560,6 +560,21 @@ footer {
 
 .footer-link:hover {
     text-decoration: underline;
+}
+
+.footer-note {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.footer-note span {
+    display: block;
 }
 
 
@@ -583,9 +598,18 @@ footer {
 
     .archive-title,
     .footer-inner {
-        align-items: flex-start;
+        align-items: stretch;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
+    }
+
+    .footer-brand {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .footer-note {
+        font-size: 10px;
     }
 
     section { padding: 40px 0; }
