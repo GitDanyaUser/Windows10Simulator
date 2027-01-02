@@ -655,6 +655,8 @@
                     <li class="tree-item"><a href="#imodfiles"><span>IModFiles</span><span class="type-badge badge-interface">Interface</span></a></li>
                     <li class="tree-item"><a href="#imodsettings"><span>IModSettings</span><span class="type-badge badge-interface">Interface</span></a></li>
                     <li class="tree-item"><a href="#imodwindow"><span>IModWindow</span><span class="type-badge badge-interface">Interface</span></a></li>
+                    <li class="tree-item"><a href="#theming"><span>Theming</span><span class="type-badge badge-guide">Guide</span></a></li>
+                    <li class="tree-item"><a href="#imodthemes"><span>IModThemes</span><span class="type-badge badge-interface">Interface</span></a></li>
                     <li class="tree-item"><a href="#imodclipboard"><span>IModClipboard</span><span class="type-badge badge-interface">Interface</span></a></li>
                     <li class="tree-item"><a href="#imoddragdrop"><span>IModDragDrop</span><span class="type-badge badge-interface">Interface</span></a></li>
                     <li class="tree-item"><a href="#moddragdata"><span>ModDragData</span><span class="type-badge badge-class">Class</span></a></li>
@@ -798,7 +800,8 @@
                                 <td><span class="type-badge badge-exception">Exception</span></td>
                                 <td>Thrown when an app invokes a restricted API without the required permission in <code>AppInfo.json</code>.</td>
                             </tr>
-                        </tbody>
+                        <tr><td><a href="#imodthemes" class="member-sig">IModThemes</a></td><td><span class="type-badge badge-interface">Interface</span></td><td>Reads and changes the look of the whole simulator.</td></tr>
+</tbody>
                     </table>
                 </div>
             </section>
@@ -1154,7 +1157,7 @@
     <span class="tok-str">"ribbon"</span>: <span class="tok-kw">true</span>
   },
 
-  <span class="tok-com">// What the app may do besides the basics. Known permissions: "files", "notifications", "clipboard", "bsod" (blue screen).</span>
+  <span class="tok-com">// What the app may do besides the basics. Known permissions: "files", "notifications", "clipboard", "bsod" (blue screen), "theme" (change the simulator's look).</span>
   <span class="tok-com">// Changing this file means the app has to be compiled again in Apps Manager.</span>
   <span class="tok-str">"permissions"</span>: [ <span class="tok-str">"notifications"</span>, <span class="tok-str">"clipboard"</span>, <span class="tok-str">"files"</span>, <span class="tok-str">"bsod"</span> ]
 }</code></pre>
@@ -1250,7 +1253,8 @@
                                 <td><code>IModContext.TriggerBsod(...)</code></td>
                                 <td>Allows the app to crash the simulated PC with a blue screen (the PC restarts afterwards and everything open is lost). Ask the user first, for example with <code>IModContext.Confirm</code>.</td>
                             </tr>
-                        </tbody>
+                        <tr><td><code>"theme"</code></td><td><code>IModContext.Themes</code> Set methods</td><td>Change the simulator's theme, accent color and desktop background.</td></tr>
+</tbody>
                     </table>
                 </div>
 
@@ -1698,7 +1702,8 @@ context.Window.Title = <span class="tok-str">"Document - Edited"</span>;</code><
                                 <td><a href="#imoddragdrop" class="member-type">IModDragDrop</a></td>
                                 <td>Drag and drop between the elements of the app window. Needs no permission.</td>
                             </tr>
-                        </tbody>
+                        <tr><td><span class="member-sig">Themes</span></td><td><a href="#imodthemes" class="member-type">IModThemes</a></td><td>The look of the whole simulator.</td></tr>
+</tbody>
                     </table>
                 </div>
 
@@ -2025,7 +2030,17 @@ context.Window.Title = <span class="tok-str">"Document - Edited"</span>;</code><
                                 <td><span class="member-type">bool</span></td>
                                 <td><code>true</code> = classic button sizes: two small buttons and a bigger one, short and thin, hanging from the top edge. They ignore <code>TitleBarHeight</code> and <code>CaptionButtonWidth</code>. Only the size changes: the buttons keep their Windows 10 look and highlights. Default: <code>false</code>.</td>
                             </tr>
-                        </tbody>
+                        <tr><td><span class="member-sig">Theme</span></td><td><span class="member-type">string</span></td><td>Name of the theme this window wears (read-only).</td></tr>
+<tr><td><span class="member-sig">AvailableThemes</span></td><td><span class="member-type">IReadOnlyList&lt;string&gt;</span></td><td>Installed theme names.</td></tr>
+<tr><td><span class="member-sig">ForceTheme</span></td><td><span class="member-type">string?</span></td><td>A theme for this window only; <code>null</code> follows the simulator.</td></tr>
+<tr><td><span class="member-sig">ButtonPreset</span></td><td><span class="member-type">string?</span></td><td><code>Basic</code>, <code>Classic</code>, <code>Modern</code>, <code>Old</code> or <code>Custom</code>; <code>null</code> uses the theme's.</td></tr>
+<tr><td><span class="member-sig">AnimationStyle</span></td><td><span class="member-type">string?</span></td><td><code>Modern</code>, <code>Classic</code>, <code>Zoom</code>, <code>Fade</code>, <code>Slide</code> or <code>None</code>; <code>null</code> uses the theme's.</td></tr>
+<tr><td><span class="member-sig">IsToolWindow</span></td><td><span class="member-type">bool</span></td><td>Small caption with only a close button.</td></tr>
+<tr><td><span class="member-sig">HasHelpButton</span></td><td><span class="member-type">bool</span></td><td>Adds a <code>?</code> button to the title bar.</td></tr>
+<tr><td><span class="member-sig">ThemeArea</span></td><td><span class="member-type">string</span></td><td>Glass inside the window: <code>None</code>, <code>Top</code>, <code>Bottom</code> or <code>Full</code>.</td></tr>
+<tr><td><span class="member-sig">ThemeAreaHeight</span></td><td><span class="member-type">double</span></td><td>Height of the top or bottom glass strip in pixels.</td></tr>
+<tr><td><span class="member-sig">ForceTitleHeight</span></td><td><span class="member-type">bool</span></td><td>Keeps your <code>TitleBarHeight</code> in every theme.</td></tr>
+</tbody>
                     </table>
                 </div>
 
@@ -2060,12 +2075,55 @@ context.Window.Title = <span class="tok-str">"Document - Edited"</span>;</code><
                                 <td><span class="member-type">void</span></td>
                                 <td>Sets the classic menu bar under the title bar (File, Edit, Help ...). Pass an empty list to remove it. Top-level items are the headers; their <a href="#modmenuitem"><code>ModMenuItem.Items</code></a> are the drop-down.</td>
                             </tr>
-                        </tbody>
+                        <tr><td><span class="member-sig">ResetTheme()</span></td><td><span class="member-type">void</span></td><td>Drops this window's theme, button preset and animation style.</td></tr>
+<tr><td><span class="member-sig">HelpRequested</span></td><td><span class="member-type">event EventHandler?</span></td><td>The <code>?</code> button was clicked.</td></tr>
+<tr><td><span class="member-sig">ThemeChanged</span></td><td><span class="member-type">event EventHandler?</span></td><td>The simulator's theme was switched.</td></tr>
+</tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- IMODCLIPBOARD INTERFACE -->
+            <section id="theming">
+<h2>Theming: this window or the whole simulator</h2>
+<p><strong>Local</strong> theming (<code>IModContext.Window</code>) changes only your app window and needs no permission. <strong>Global</strong> theming (<code>IModContext.Themes</code>) changes every window, is saved, and needs <code>"theme"</code> in <code>"permissions"</code>. Ask the user before a global change.</p>
+<div class="code-block-wrapper"><div class="code-block-header"><span>C# — Local and global</span><button type="button" class="copy-btn" data-copy><span class="icon" aria-hidden="true">&#xE8C8;</span><span>Copy</span></button></div>
+<pre><code>// Local: this window only
+context.Window.ForceTheme = "Aero";
+context.Window.ButtonPreset = "Modern";
+context.Window.AnimationStyle = "Fade";
+context.Window.ResetTheme();   // follow the simulator again
+
+// Global: every window
+context.Confirm("Theme", "Change the theme of the whole PC?", yes =&gt;
+{
+    if (!yes) return;
+    context.Themes.SetSystemTheme("Aero");
+    context.Themes.SetAccentColor("#E81123");
+});</code></pre></div>
+<p>The window theme can also be set in <code>AppInfo.json</code> with <code>"window": { "theme": "Aero" }</code>. Theme names come from <code>Themes.Available</code>; an unknown name leaves the window on the simulator's theme. Folder paths are not accepted.</p>
+</section>
+
+<section id="imodthemes">
+<h2><span>IModThemes Interface</span> <span class="type-badge badge-interface">Interface</span></h2>
+<p>The look of the whole simulator. Accessed via <code>IModContext.Themes</code>. Reading needs no permission. Subscriptions end when the window closes.</p>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th>Member</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><span class="member-sig">Available</span></td><td><span class="member-type">IReadOnlyList&lt;string&gt;</span></td><td>Installed theme names.</td></tr>
+<tr><td><span class="member-sig">ButtonPresets</span></td><td><span class="member-type">IReadOnlyList&lt;string&gt;</span></td><td>Values for <code>Window.ButtonPreset</code>.</td></tr>
+<tr><td><span class="member-sig">AnimationStyles</span></td><td><span class="member-type">IReadOnlyList&lt;string&gt;</span></td><td>Values for <code>Window.AnimationStyle</code>.</td></tr>
+<tr><td><span class="member-sig">SystemTheme</span></td><td><span class="member-type">string</span></td><td>The simulator's window theme.</td></tr>
+<tr><td><span class="member-sig">AccentColor</span></td><td><span class="member-type">string</span></td><td>The accent color as <code>#RRGGBB</code>.</td></tr>
+<tr><td><span class="member-sig">SetSystemTheme(string name)</span></td><td><span class="member-type">void</span></td><td>Changes the theme of all windows. Windows with their own theme keep it.<div><span class="perm-pill">Requires "theme" permission</span></div></td></tr>
+<tr><td><span class="member-sig">SetAccentColor(string color)</span></td><td><span class="member-type">void</span></td><td>Sets the accent color (<code>#RRGGBB</code>).<div><span class="perm-pill">Requires "theme" permission</span></div></td></tr>
+<tr><td><span class="member-sig">SetDesktopColor(string color)</span></td><td><span class="member-type">void</span></td><td>Sets a plain desktop background.<div><span class="perm-pill">Requires "theme" permission</span></div></td></tr>
+<tr><td><span class="member-sig">SetDesktopWallpaper(string path)</span></td><td><span class="member-type">void</span></td><td>Sets a picture under <code>C:\Users\User</code> as the desktop.<div><span class="perm-pill">Requires "theme" permission</span></div></td></tr>
+<tr><td><span class="member-sig">SetDesktopFit(string fit)</span></td><td><span class="member-type">void</span></td><td><code>Fill</code>, <code>Fit</code>, <code>Stretch</code> or <code>Center</code>.<div><span class="perm-pill">Requires "theme" permission</span></div></td></tr>
+<tr><td><span class="member-sig">SystemThemeChanged</span></td><td><span class="member-type">event EventHandler?</span></td><td>The simulator's theme was switched.</td></tr>
+<tr><td><span class="member-sig">AccentColorChanged</span></td><td><span class="member-type">event EventHandler?</span></td><td>The accent color changed.</td></tr>
+</tbody></table></div>
+<p>Invalid names, colors or paths throw <code>ArgumentException</code>. A missing permission throws <a href="#modpermissionexception"><code>ModPermissionException</code></a>.</p>
+</section>
+
+<!-- IMODCLIPBOARD INTERFACE -->
             <section id="imodclipboard">
                 <h2>
                     <span>IModClipboard Interface</span>
@@ -3034,7 +3092,7 @@ context.DragDrop.<span class="tok-method">AddDropTarget</span>(zone,
                             <tr>
                                 <td><span class="member-sig">Permissions</span></td>
                                 <td><span class="member-type">IReadOnlyList&lt;string&gt;</span></td>
-                                <td>The permissions granted in <code>AppInfo.json</code> (<code>"files"</code>, <code>"notifications"</code>, <code>"clipboard"</code>).</td>
+                                <td>The permissions granted in <code>AppInfo.json</code> (<code>"files"</code>, <code>"notifications"</code>, <code>"clipboard"</code>, <code>"bsod"</code>, <code>"theme"</code>).</td>
                             </tr>
                         </tbody>
                     </table>
@@ -3109,6 +3167,8 @@ context.DragDrop.<span class="tok-method">AddDropTarget</span>(zone,
                 <li><a href="#imodfiles">IModFiles Interface</a></li>
                 <li><a href="#imodsettings">IModSettings Interface</a></li>
                 <li><a href="#imodwindow">IModWindow Interface</a></li>
+                <li><a href="#theming">Theming</a></li>
+                <li><a href="#imodthemes">IModThemes Interface</a></li>
                 <li><a href="#imodclipboard">IModClipboard Interface</a></li>
                 <li><a href="#imoddragdrop">IModDragDrop Interface</a></li>
                 <li><a href="#moddragdata">ModDragData Class</a></li>
